@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const F=require('../www/persian-format.js'),M=require('../www/editor-model.js');
+assert.equal(F.date({y:1405,m:9,d:7}),'۱۴۰۵/۰۹/۰۷');
+assert.equal(F.date({y:1404,m:12,d:29}),'۱۴۰۴/۱۲/۲۹');
+assert.equal(F.persian(1405),'۱۴۰۵');
+assert.equal(F.edit('۱۲34',4,true).value,'۱٬۲۳۴');
+assert.equal(F.edit('۱٬۲۳۴۵',6,true).value,'۱۲٬۳۴۵');
+assert.equal(F.edit('1.5',3,true),null);
+assert.equal(F.edit('-12',3,true),null);
+assert.equal(F.edit('12345',2,true).caret,2);
+assert.equal(F.edit('١٢٣',3).value,'۱۲۳');
+assert.equal(F.edit('',0,true).value,'');
+assert.equal(F.edit('۱٬۲۳',4,true).value,'۱۲۳');
+assert.equal(M.integer(F.edit('1234567',7,true).value,true),1234567);
+assert.throws(()=>M.integer(F.edit('9007199254740992',16,true).value,true));
+assert.equal(M.integer(F.persian(360)),360);
+console.log('14 Persian UI format assertions passed');
