@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A45B8" />
+  <title>قسط‌یار | مدیریت اقساط و بدهی</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F7FC;
+      --surface: #FFFFFF;
+      --primary-dark: #163AA3;
+      --primary: #2254D8;
+      --primary-light: #356DF2;
+      --text-main: #1A233A;
+      --text-muted: #7C879E;
+      --badge-blue-bg: #E8F1FF;
+      --badge-blue-text: #1E56D9;
+      --badge-warn-bg: #FFF4E0;
+      --badge-warn-text: #C47600;
+      --badge-green-bg: #E6F8EF;
+      --badge-green-text: #138A53;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --shadow-soft: 0 10px 28px rgba(26, 48, 102, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    /* هدر آبی گرادینت */
+    .hero-header {
+      background: linear-gradient(155deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+      color: #fff;
+      padding: calc(env(safe-area-inset-top, 16px) + 18px) 18px 22px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 12px 30px rgba(26, 69, 184, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 70%);
+      top: -80px;
+      left: -60px;
+      pointer-events: none;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 6px;
+    }
+
+    .hero-total {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .hero-total span.unit {
+      font-size: 15px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    /* کارت‌های شیشه‌ای داخل هدر */
+    .glass-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .glass-row::-webkit-scrollbar { display: none; }
+
+    .glass-card {
+      flex: 0 0 128px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 82px;
+    }
+
+    .glass-card .label {
+      font-size: 11px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .glass-card .amount {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 8px;
+      color: #fff;
+    }
+
+    /* کارت سفید نزدیک‌ترین سررسید داخل هدر */
+    .nearest-card {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(10, 30, 90, 0.15);
+    }
+
+    .nearest-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-box-3d {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #F4F7FC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nearest-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nearest-meta .small-title {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nearest-meta .main-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nearest-meta .name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .pill-warn {
+      background: var(--badge-warn-bg);
+      color: var(--badge-warn-text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .pill-blue {
+      background: var(--badge-blue-bg);
+      color: var(--badge-blue-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .nearest-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* محتوای اصلی */
+    .container {
+      padding: 18px 16px 0;
+    }
+
+    /* نوار فیلتر کپسولی */
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .filter-pill.active {
+      background: var(--badge-blue-bg);
+      color: var(--badge-blue-text);
+    }
+
+    .filter-pill .dot-count {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    /* تیتر بخش‌ها با خط عمودی آبی */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 12px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .section-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* کارت قسط با نوار پیشرفت قطعه‌قطعه */
+    .installment-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-title-text h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .card-title-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* نوار پیشرفت قطعه‌قطعه (Segmented Progress) */
+    .segmented-bar {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0 8px;
+    }
+
+    .segment {
+      flex: 1;
+      height: 8px;
+      border-radius: 99px;
+      background: #E9EEF7;
+      transition: all 0.3s ease;
+    }
+
+    .segment.paid {
+      background: var(--primary);
+    }
+
+    .segment.current {
+      background: #DCE8FF;
+      border: 1.5px solid var(--primary);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #F1F4FA;
+      padding-top: 12px;
+    }
+
+    .pay-btn {
+      background: var(--badge-warn-bg);
+      color: var(--badge-warn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pay-btn:active { transform: scale(0.97); }
+
+    .detail-btn {
+      background: #F4F7FC;
+      color: var(--text-main);
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* کارت لیست ساده (طلب‌ها و یادت نره هااا) */
+    .list-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 6px 16px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 14px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid #F2F5FA;
+    }
+
+    .list-item:last-child { border-bottom: none; }
+
+    .list-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .list-text h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .list-text .sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-reminder {
+      background: #EEF4FF;
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .list-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chevron {
+      color: #C2CBE0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* منوی ناوبری پایین صفحه */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid #EAEFF8;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 10px 8px calc(env(safe-area-inset-bottom, 8px) + 8px);
+      z-index: 100;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 60px;
+    }
+
+    .nav-item.active { color: var(--primary); }
+
+    .fab-add {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(34, 84, 216, 0.38);
+      margin-top: -22px;
+      cursor: pointer;
+    }
+    .fab-add:active { transform: scale(0.94); }
+
+    .tab-view { display: none; }
+    .tab-view.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- صفحه خانه -->
+  <div id="view-home" class="tab-view active">
+    <header class="hero-header">
+      <div class="hero-subtitle">مانده‌ی اقساط، وام‌ها و بدهی‌ها (نمونه آزمایشی)</div>
+      <div class="hero-total">
+        <span>۳,۰۰۰,۰۰۰</span>
+        <span class="unit">تومان</span>
+      </div>
+
+      <!-- کارت‌های شیشه‌ای -->
+      <div class="glass-row">
+        <div class="glass-card">
+          <div class="label">پرداخت ماهانه اقساط</div>
+          <div class="amount">۵۰۰ هزار</div>
+        </div>
+        <div class="glass-card">
+          <div class="label">پرداخت ماهانه وام بانکی</div>
+          <div class="amount">۰</div>
+        </div>
+        <div class="glass-card">
+          <div class="label">مجموع طلب‌ها</div>
+          <div class="amount">۳۰۰ هزار</div>
+        </div>
+      </div>
+
+      <!-- کارت نزدیک‌ترین سررسید -->
+      <div class="nearest-card">
+        <div class="nearest-right">
+          <div class="icon-box-3d">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="bellGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFD86B"/>
+                  <stop offset="100%" stop-color="#E59800"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Z" fill="#C47600"/>
+              <path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2Z" fill="url(#bellGrad)"/>
+            </svg>
+          </div>
+          <div class="nearest-meta">
+            <span class="small-title">نزدیک‌ترین سررسید</span>
+            <div class="main-row">
+              <span class="name">قسط پاوربانک</span>
+              <span class="pill-warn">فردا سررسید</span>
+            </div>
+          </div>
+        </div>
+        <div class="nearest-price">۵۰۰ هزار</div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- فیلتر کپسولی دسته‌بندی‌ها -->
+      <div class="filter-pills">
+        <button class="filter-pill active" onclick="filterCategory('installments', this)">
+          اقساط <span class="dot-count">• ۱</span>
+        </button>
+        <button class="filter-pill" onclick="filterCategory('loans', this)">
+          وام‌ها <span class="dot-count">• ۰</span>
+        </button>
+        <button class="filter-pill" onclick="filterCategory('debts', this)">
+          بدهی‌ها <span class="dot-count">• ۰</span>
+        </button>
+        <button class="filter-pill" onclick="filterCategory('credits', this)">
+          طلب‌ها <span class="dot-count">• ۱</span>
+        </button>
+      </div>
+
+      <!-- بخش اقساط -->
+      <div id="cat-installments" class="cat-section">
+        <div class="section-header" style="margin-top: 4px;">
+          <div class="section-title">اقساط</div>
+        </div>
+
+        <div class="installment-card">
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="icon-box-3d">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="5" width="20" height="14" rx="3" fill="#F6C84C"/>
+                  <rect x="2" y="8" width="20" height="3" fill="#1F2937"/>
+                  <rect x="5" y="13" width="5" height="2.5" rx="1" fill="#FFF7D6"/>
+                </svg>
+              </div>
+              <div class="card-title-text">
+                <h3>پاوربانک</h3>
+                <p>۵۰۰ هزار تومان · روز ۱ هر ماه</p>
+              </div>
+            </div>
+            <span class="pill-warn">فردا سررسید</span>
+          </div>
+
+          <div class="segmented-bar">
+            <div class="segment current"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+          </div>
+
+          <div class="progress-meta">
+            <span>قسط ۱ از ۶</span>
+            <span>مانده ۳ میلیون</span>
+          </div>
+
+          <div class="card-actions">
+            <button class="pay-btn" onclick="alert('در فاز ۲ و ۳ منطق پرداخت و کسر خودکار فعال می‌شود!')">
+              ✓ پرداخت قسط این ماه
+            </button>
+            <button class="detail-btn">جزئیات</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- بخش طلب‌ها -->
+      <div class="section-header">
+        <div class="section-title">طلب‌ها</div>
+        <a href="javascript:void(0)" class="section-link">همه ‹</a>
+      </div>
+
+      <div class="list-card">
+        <div class="list-item">
+          <div class="list-right">
+            <div class="icon-box-3d" style="background: #EAF9F0;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3v11m0 0-4-4m4 4 4-4" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="4" y="16" width="16" height="4" rx="2" fill="#22C55E"/>
+              </svg>
+            </div>
+            <div class="list-text">
+              <h4>مشتری نمونه</h4>
+              <div class="sub">
+                <span class="tag-reminder">🔔 یادآوری</span>
+                <span>۳۰ روز دیگر</span>
+              </div>
+            </div>
+          </div>
+          <div class="list-left">
+            <span class="pill-blue">۳۰۰ هزار</span>
+            <span class="chevron">‹</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- بخش یادت نره هااا -->
+      <div class="section-header">
+        <div class="section-title">یادت نره هااا</div>
+      </div>
+
+      <div class="list-card">
+        <div class="list-item">
+          <div class="list-right">
+            <div class="icon-box-3d" style="background: #FFF9EB;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="5" width="20" height="14" rx="3" fill="#F6C84C"/>
+                <rect x="2" y="8" width="20" height="3" fill="#1F2937"/>
+              </svg>
+            </div>
+            <div class="list-text">
+              <h4>قسط پاوربانک</h4>
+              <div class="sub">فردا سررسید</div>
+            </div>
+          </div>
+          <div class="list-left">
+            <span class="pill-warn">۵۰۰ هزار</span>
+            <span class="chevron">‹</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- منوی ناوبری پایین -->
+  <nav class="bottom-nav">
+    <button class="nav-item active">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10a1 1 0 0 0 1 1h6v-6h4v6h6a1 1 0 0 0 1-1V10l-9-7Z"/></svg>
+      <span>خانه</span>
+    </button>
+    <button class="nav-item" onclick="alert('صفحه یادآوری‌ها در فاز ۴ تکمیل می‌شود')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>یادآورها</span>
+    </button>
+    <button class="fab-add" onclick="alert('فرم افزودن قسط/وام/بدهی/طلب در فاز ۳ اضافه می‌شود')">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button class="nav-item" onclick="alert('گزارش‌ها و نمودارها در فاز ۵ اضافه می‌شود')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span>گزارش</span>
+    </button>
+    <button class="nav-item" onclick="alert('پشتیبان‌گیری JSON و تنظیمات در فاز ۵ اضافه می‌شود')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      <span>تنظیمات</span>
+    </button>
+  </nav>
+
+  <script>
+    function filterCategory(cat, btn) {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
