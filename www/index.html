@@ -493,6 +493,7 @@
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
+  .overdue {background:#FEE2E2!important;color:#B91C1C!important} .empty-ledger{padding:16px;line-height:1.9;color:var(--text-muted);font-size:13px}.empty-ledger button{margin-top:8px}.long-progress{width:100%;accent-color:var(--primary)}.glass-card .amount{overflow-wrap:anywhere}.nearest-price{white-space:normal;text-align:left}
   </style>
 </head>
 <body>
@@ -552,16 +553,16 @@
     <main class="container">
       <!-- فیلتر کپسولی دسته‌بندی‌ها -->
       <div class="filter-pills">
-        <button class="filter-pill active" onclick="filterCategory('installments', this)">
+        <button class="filter-pill active" >
           اقساط <span class="dot-count">• ۱</span>
         </button>
-        <button class="filter-pill" onclick="filterCategory('loans', this)">
+        <button class="filter-pill" >
           وام‌ها <span class="dot-count">• ۰</span>
         </button>
-        <button class="filter-pill" onclick="filterCategory('debts', this)">
+        <button class="filter-pill" >
           بدهی‌ها <span class="dot-count">• ۰</span>
         </button>
-        <button class="filter-pill" onclick="filterCategory('credits', this)">
+        <button class="filter-pill" >
           طلب‌ها <span class="dot-count">• ۱</span>
         </button>
       </div>
@@ -695,11 +696,7 @@
     </button>
   </nav>
 
-  <script>
-    function filterCategory(cat, btn) {
-      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-  </script>
+  <script src="engine.js"></script>
+  <script src="dashboard.js"></script>
 </body>
 </html>
