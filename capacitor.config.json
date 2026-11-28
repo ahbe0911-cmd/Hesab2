@@ -4,5 +4,12 @@
   "webDir": "www",
   "android": {
     "backgroundColor": "#F4F7FC"
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#163AA3",
+      "overlaysWebView": false
+    }
   }
 }
