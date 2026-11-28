@@ -3,7 +3,7 @@ const QestSchedule=function scheduleUI({E,M,getItems,getError,commit,names,statu
  const page=el('section','tab-view reminders-page');page.id='view-reminders';home.after(page);
  const dlg=el('dialog','qest-sheet schedule-sheet');dlg.setAttribute('aria-labelledby','schedule-title');document.body.append(dlg);
  let view='home',type='all',id=null,focus=null,limits={late:40,today:40,future:40},detailFilter='all',detailLimit=40;
- function date(d){const j=E.jFrom(d);return [num(j.y),num(j.m).padStart(2,'۰'),num(j.d).padStart(2,'۰')].join('/')}
+ function date(d){const j=E.jFrom(d);return QestPersian.date(j)}
  function badge(r,now){return el('span','schedule-badge '+r.state,r.paid?'تسویه‌شده':status(r.day,now))}
  function row(r,now,action){const x=r.item;return add(el('div','schedule-row'),add(el('div','schedule-copy'),el('strong','',x.title+(x.count>1?' · قسط '+num(r.index+1):'')),el('span','schedule-date',date(r.day)+' · '+money(x.amount))),add(el('div','schedule-actions'),badge(r,now),action))}
  function change(r){const x=getItems().find(x=>x.id===r.item.id);if(!x||r.index>=x.count)return;const paid=x.paid.includes(r.index);if(!confirm((paid?'لغو ثبت':'ثبت')+' '+(x.type==='credits'?'دریافت':'پرداخت')+' '+money(x.amount)+' برای '+x.title+' در سررسید '+date(E.due(x,r.index))+'؟'))return;commit(E.mark(getItems(),x.id,r.index,!paid))}
