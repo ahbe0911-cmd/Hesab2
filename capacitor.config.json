@@ -1,0 +1,8 @@
+{
+  "appId": "com.qestyar.app",
+  "appName": "قسط‌یار",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#F4F7FC"
+  }
+}
