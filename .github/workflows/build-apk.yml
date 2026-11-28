@@ -39,15 +39,19 @@ jobs:
           node --check www/schedule.js
           node --check www/finance.js
           node --check www/finance-model.js
+          node --check www/persian-format.js
+          node --check www/status-bar.js
           node tests/engine.test.cjs
           node tests/editor.test.cjs
           node tests/schedule.test.cjs
           node tests/finance.test.cjs
+          node tests/persian-format.test.cjs
 
       - name: Add Android platform & Sync
         run: |
           npx cap add android
           npx cap sync android
+          python3 scripts/prepare-android.py
 
       - name: Build Debug APK
         run: |
